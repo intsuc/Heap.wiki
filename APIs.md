@@ -31,7 +31,7 @@ Returns the pointer to the cell as `ptr` if the allocation succeeds.
 
 # Make the cell accessible.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch/1
+  function heap:api/touch/
 
 # Store `[]` in `data` in the cell.
   data modify storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data set value []
@@ -61,7 +61,7 @@ Deallocates the cell referenced by `ptr`.
   function heap:api/deallocate
 ```
 
-## [`heap:api/touch/1`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/1.mcfunction)
+## [`heap:api/touch/`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/1.mcfunction)
 
 Makes the cell referenced by `ptr` accessible by the primary heap accessor.
 
@@ -74,7 +74,7 @@ Makes the cell referenced by `ptr` accessible by the primary heap accessor.
 
 # Make the cell accessible by the primary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch/1
+  function heap:api/touch/
 
 # Store `[]` in `data` in the cell.
   data modify storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data set value []
@@ -83,7 +83,7 @@ Makes the cell referenced by `ptr` accessible by the primary heap accessor.
   data get storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data
 ```
 
-## [`heap:api/touch/2`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/2.mcfunction)
+## [`heap:api/touch/-`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/2.mcfunction)
 
 Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
 
@@ -96,7 +96,7 @@ Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
 
 # Make the cell accessible by the primary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch/1
+  function heap:api/touch/
 
 # Allocate a cell `b`.
   data modify storage heap._: arg set value {}
@@ -104,7 +104,7 @@ Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
 
 # Make the cell accessible by the secondary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch/2
+  function heap:api/touch/-
 
 # Store `[0, 1]` in `data` in the cell `a`.
   data modify storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data set value [0, 1]
