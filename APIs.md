@@ -197,3 +197,14 @@ Upgrades the weak cell referenced by `ptr` to a strong cell.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
   function heap:api/upgrade
 ```
+
+## [`heap:api/collect`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/collect.mcfunction)
+
+Performs full garbage collection.
+
+### Examples
+
+```mcfunction
+# Perform full garbage collection.
+  function heap:api/collect
+```
