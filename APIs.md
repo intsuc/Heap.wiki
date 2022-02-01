@@ -1,3 +1,21 @@
+## Types of cells
+
+Heap has the following two types of cells.
+| Type   | Description                                                                                           |
+| :----- | :---------------------------------------------------------------------------------------------------- |
+| Strong | Always live and must be deallocated manually.                                                         |
+| Weak   | Live only if there is at least one reference from a strong cell and can be deallocated automatically. |
+
+## Heap accessors
+
+To access the heap, use the following heap accessors.
+| Name | Accessor |
+| :--- | :------- |
+| Primary heap accessor   | <code>storage heap: \_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_.*path*</code>                               |
+| Secondary heap accessor | <code>storage heap: \_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_.*path*</code> |
+
+<code>*path*</code> beginning with `_` is reserved and must not be used.
+
 ## [`heap:api/allocate`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/allocate.mcfunction)
 
 Attempts to allocate a cell with `size`.
