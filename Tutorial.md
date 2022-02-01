@@ -19,12 +19,12 @@ You have now allocated a cell in the heap.
 The pointer to the cell is returned as `ret.ptr`.
 
 Next, let's put some data into the cell.
-To do that, you first need to call `heap:api/touch/1` as follows:
+To do that, you first need to call `heap:api/touch/` as follows:
 
 ```mcfunction
 # Touch the cell.
   data modify storage heap._: arg.ptr set from storage _ my_ptr
-  function heap:api/touch/1
+  function heap:api/touch/
 ```
 
 You are now touching the cell.
