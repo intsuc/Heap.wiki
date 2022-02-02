@@ -1,2 +1,1 @@
-1. Download _Heap.zip and Heap.zip from [Releases](https://github.com/intsuc/Heap/releases/latest).
-2. Add the downloaded datapacks to the `datapacks` folder. _Heap will automatically initialize the heap and disable itself.
+Add [_Heap.zip](https://github.com/intsuc/Heap/releases/latest/download/_Heap.zip) and [Heap.zip](https://github.com/intsuc/Heap/releases/latest/download/Heap.zip) to the `datapacks` folder. _Heap will automatically initialize the heap and disable itself.
