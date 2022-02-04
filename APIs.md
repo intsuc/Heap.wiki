@@ -70,7 +70,7 @@ Makes the cell referenced by `ptr` accessible by the primary heap accessor.
 ```mcfunction
 # Allocate a cell.
   data modify storage heap._: arg set value {}
-  function heap:api/alloc/raw
+  function heap:api/allocate
 
 # Make the cell accessible by the primary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
@@ -92,7 +92,7 @@ Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
 ```mcfunction
 # Allocate a cell `a`.
   data modify storage heap._: arg set value {}
-  function heap:api/alloc/raw
+  function heap:api/allocate
 
 # Make the cell accessible by the primary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
@@ -100,7 +100,7 @@ Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
 
 # Allocate a cell `b`.
   data modify storage heap._: arg set value {}
-  function heap:api/alloc/raw
+  function heap:api/allocate
 
 # Make the cell accessible by the secondary heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
