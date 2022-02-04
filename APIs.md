@@ -63,7 +63,7 @@ Deallocates the cell referenced by `ptr`.
 
 ## [`heap:api/touch`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch1.mcfunction)
 
-Makes the cell referenced by `ptr` accessible by the primary heap accessor.
+Makes the cell referenced by `ptr` accessible by the main heap accessor.
 
 ### Examples
 
