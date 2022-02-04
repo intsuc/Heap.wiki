@@ -11,8 +11,9 @@ Heap has the following two types of cells.
 To access the heap, use the following heap accessors.
 | Name | Accessor |
 | :--- | :------- |
-| Primary heap accessor   | <code>storage heap: \_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_.*path*</code>                               |
-| Secondary heap accessor | <code>storage heap: \_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_[{-: 0b}].\_.*path*</code> |
+| Main heap accessor   | <code>storage heap: \_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_[-6].\_.*path*</code>                               |
+| Target heap accessor | <code>storage heap: \_[{t: 0b}].\_[{t: 0b}].\_[{t: 0b}].\_[{t: 0b}].\_[{t: 0b}].\_[{t: 0b}].\_.*path*</code> |
+| Source heap accessor | <code>storage heap: \_[{s: 0b}].\_[{s: 0b}].\_[{s: 0b}].\_[{s: 0b}].\_[{s: 0b}].\_[{s: 0b}].\_.*path*</code> |
 
 <code>*path*</code> beginning with `_` is reserved and must not be used.
 
@@ -61,7 +62,7 @@ Deallocates the cell referenced by `ptr`.
   function heap:api/deallocate
 ```
 
-## [`heap:api/touch`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch1.mcfunction)
+## [`heap:api/touch`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch.mcfunction)
 
 Makes the cell referenced by `ptr` accessible by the main heap accessor.
 
@@ -83,37 +84,22 @@ Makes the cell referenced by `ptr` accessible by the main heap accessor.
   data get storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data
 ```
 
-## [`heap:api/touch/-`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch2.mcfunction)
+## [`heap:api/touch/t`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/t.mcfunction)
 
-Makes the cell referenced by `ptr` accessible by the secondary heap accessor.
+Makes the cell referenced by `ptr` accessible by the target heap accessor.
 
 ### Examples
 
 ```mcfunction
-# Allocate a cell `a`.
-  data modify storage heap._: arg set value {}
-  function heap:api/allocate
+```
 
-# Make the cell accessible by the primary heap accessor.
-  data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch
+## [`heap:api/touch/s`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/touch/s.mcfunction)
 
-# Allocate a cell `b`.
-  data modify storage heap._: arg set value {}
-  function heap:api/allocate
+Makes the cell referenced by `ptr` accessible by the source heap accessor.
 
-# Make the cell accessible by the secondary heap accessor.
-  data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
-  function heap:api/touch/-
+### Examples
 
-# Store `[0, 1]` in `data` in the cell `a`.
-  data modify storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data set value [0, 1]
-
-# Store `[2, 3]` in `data` in the cell `b`.
-  data modify storage heap: _[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._.data set value [2, 3]
-
-# Append `data` in the cell `b` to `data` in the cell `a`.
-  data modify storage heap: _[-6]._[-6]._[-6]._[-6]._[-6]._[-6]._.data append from storage heap: _[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._[{-: 0b}]._.data[]
+```mcfunction
 ```
 
 ## [`heap:api/link`](https://github.com/intsuc/Heap/blob/main/Heap/data/heap/functions/api/link.mcfunction)
