@@ -19,16 +19,16 @@ You have now allocated a cell in the heap.
 The pointer to the cell is returned as `ret.ptr`.
 
 Next, let's put some data into the cell.
-To do that, you first need to call `heap:api/touch/` as follows:
+To do that, you first need to call `heap:api/touch` as follows:
 
 ```mcfunction
 # Touch the cell.
   data modify storage heap._: arg.ptr set from storage _ my_ptr
-  function heap:api/touch/
+  function heap:api/touch
 ```
 
 You are now touching the cell.
-To access the cell, use the *primary heap accessor* as follows:
+To access the cell, use the *main heap accessor* as follows:
 
 ```mcfunction
 # Store a list in the cell.
