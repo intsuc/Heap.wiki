@@ -73,7 +73,7 @@ Makes the cell referenced by `ptr` accessible by the main heap accessor.
   data modify storage heap._: arg set value {}
   function heap:api/allocate
 
-# Make the cell accessible by the primary heap accessor.
+# Make the cell accessible by the main heap accessor.
   data modify storage heap._: arg.ptr set from storage heap._: ret.ptr
   function heap:api/touch
 
